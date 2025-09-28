@@ -1,0 +1,35 @@
+[
+  {
+    "id": "q1",
+    "type": "mcq",
+    "question": "How many annual leave days are employees entitled to?",
+    "options": ["10", "15", "20", "25"]
+  },
+  {
+    "id": "q2",
+    "type": "yesno",
+    "question": "Does the company allow work-from-home?"
+  },
+  {
+    "id": "q3",
+    "type": "mcq",
+    "question": "How is overtime compensated?",
+    "options": ["Extra pay", "Compensatory leave", "No overtime policy"]
+  },
+  {
+    "id": "q4",
+    "type": "short",
+    "question": "Briefly describe the grievance redressal process."
+  },
+  {
+    "id": "q5",
+    "type": "yesno",
+    "question": "Is health insurance provided to employees?"
+  },
+  {
+    "id": "q6",
+    "type": "mcq",
+    "question": "At what time does the workday usually end?",
+    "options": ["5 PM", "6 PM", "7 PM", "Flexible"]
+  }
+]

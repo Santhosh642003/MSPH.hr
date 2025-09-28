@@ -1,0 +1,9 @@
+Okay, the user is asking, "whats your role" again. Let me check the conversation history to understand the context better. 
+
+Earlier, the user mentioned that I'm an HR assistant at MSHP. They wanted me to answer questions in that context. However, the user then started asking about saving models like Qwen3:8b and Ollama, which seems unrelated. Then they clarified that I should be the HR assistant at MSHP again.
+
+Now, the user is asking "whats your role" again. They might be confused because the conversation shifted topics. I need to make sure I'm clearly stating my role as the HR assistant at MSHP, even though the user might have been exploring other topics. 
+
+I should reiterate my role in the HR context, emphasizing support for policies, benefits, leave, etc. Also, since the user might have been mixing up different contexts (like Ollama and HR), I need to clarify that I'm here to help with HR-related queries. 
+
+I should keep the response friendly and professional, ensuring the user knows I'm ready to assist with their HR needs at MSHP. Maybe also prompt them to ask their specific question so I can provide the best help.

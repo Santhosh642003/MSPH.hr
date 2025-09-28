@@ -1,0 +1,614 @@
+
+> vite_react_shadcn_ts@0.0.0 dev
+> vite --host --port 5173
+
+
+  VITE v6.3.6  ready in 135 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://192.168.1.139:5173/
+Error:   Failed to scan for dependencies from entries:
+  /Users/prath/Desktop/HAck24/frontend/index.html
+
+  [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mUnexpected "}"[0m
+
+    src/App.tsx:128:0:
+[37m      128 │ [32m}[37m;
+          ╵ [32m^[0m
+
+
+    at failureErrorWithLog (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:1467:15)
+    at /Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:926:25
+    at runOnEndCallbacks (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:1307:45)
+    at buildResponseToResult (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:924:7)
+    at /Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:936:9
+    at new Promise (<anonymous>)
+    at requestCallbacks.on-end (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:935:54)
+    at handleRequest (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:628:17)
+    at handleIncomingPacket (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:653:7)
+    at Socket.readFromStdout (/Users/prath/Desktop/HAck24/frontend/node_modules/esbuild/lib/main.js:581:7)
+10:57:12 AM [vite] (client) Pre-transform error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+10:57:12 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
+10:57:12 AM [vite] (client) ✨ new dependencies optimized: react, react-dom/client
+10:57:12 AM [vite] (client) ✨ optimized dependencies changed. reloading
+10:57:13 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
+10:57:13 AM [vite] (client) Pre-transform error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+10:57:13 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
+10:57:16 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
+10:59:31 AM [vite] (client) page reload src/lib/api.ts
+10:59:31 AM [vite] (client) Pre-transform error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+10:59:31 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
+10:59:32 AM [vite] Internal server error:   x Return statement is not allowed here
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:89:1]
+  86 |         }
+  87 |       }
+  88 |     
+  89 | ,->   return (
+  90 | |       <QueryClientProvider client={queryClient}>
+  91 | |         <TooltipProvider>
+  92 | |           <Toaster />
+  93 | |           <Sonner />
+  94 | |           <BrowserRouter>
+  95 | |             <AuthProvider>
+  96 | |               <Routes>
+  97 | |                 {/* Public Routes */}
+  98 | |                 <Route path="/" element={<PublicRoute><Index /></PublicRoute>} />
+  99 | |                 <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
+ 100 | |                 <Route path="/signup" element={<PublicRoute><SignupPage /></PublicRoute>} />
+ 101 | |   
+ 102 | |                 {/* Protected Dashboard Routes */}
+ 103 | |                 <Route
+ 104 | |                   path="/dashboard"
+ 105 | |                   element={
+ 106 | |                     <ProtectedRoute>
+ 107 | |                       <DashboardLayout />
+ 108 | |                     </ProtectedRoute>
+ 109 | |                   }
+ 110 | |                 >
+ 111 | |                   <Route index element={<Navigate to="/dashboard/chat" replace />} />
+ 112 | |                   <Route path="chat" element={<ChatPage />} />
+ 113 | |                   <Route path="questionnaire" element={<QuestionnairePage />} />
+ 114 | |                   <Route path="summary" element={<SummaryPage />} />
+ 115 | |                   <Route path="team" element={<div className="text-center py-12">Team management coming soon!</div>} />
+ 116 | |                   <Route path="settings" element={<div className="text-center py-12">Settings coming soon!</div>} />
+ 117 | |                   <Route path="help" element={<div className="text-center py-12">Help center coming soon!</div>} />
+ 118 | |                 </Route>
+ 119 | |   
+ 120 | |                 {/* Catch-all route */}
+ 121 | |                 <Route path="*" element={<NotFound />} />
+ 122 | |               </Routes>
+ 123 | |             </AuthProvider>
+ 124 | |           </BrowserRouter>
+ 125 | |         </TooltipProvider>
+ 126 | |       </QueryClientProvider>
+ 127 | `->   );
+ 128 |     };
+ 129 |     
+ 130 |     export default App;
+     `----
+  x Expression expected
+     ,-[/Users/prath/Desktop/HAck24/frontend/src/App.tsx:128:1]
+ 125 |       </TooltipProvider>
+ 126 |     </QueryClientProvider>
+ 127 |   );
+ 128 | };
+     : ^
+ 129 | 
+ 130 | export default App;
+     `----
+
+
+Caused by:
+    Syntax Error
+  Plugin: vite:react-swc
+  File: /Users/prath/Desktop/HAck24/frontend/src/App.tsx
+  
